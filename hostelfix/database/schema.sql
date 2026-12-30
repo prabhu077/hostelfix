@@ -1,0 +1,20 @@
+CREATE DATABASE IF NOT EXISTS hostelfix;
+USE hostelfix;
+CREATE TABLE IF NOT EXISTS technicians (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  specialization VARCHAR(50) NOT NULL,
+  phone VARCHAR(20) NOT NULL
+);
+CREATE TABLE IF NOT EXISTS complaints (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  student_name VARCHAR(100) NOT NULL,
+  room_no VARCHAR(20) NOT NULL,
+  category VARCHAR(30) NOT NULL,
+  description VARCHAR(500) NOT NULL,
+  priority VARCHAR(10) NOT NULL,
+  status VARCHAR(20) NOT NULL DEFAULT 'PENDING',
+  technician_id BIGINT,
+  created_at DATETIME NOT NULL,
+  FOREIGN KEY (technician_id) REFERENCES technicians(id)
+);
